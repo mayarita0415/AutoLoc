@@ -1,8 +1,10 @@
 package tn.esprit.autoloc.service;
 
 import tn.esprit.autoloc.web.dto.ContratRequestDto;
+import tn.esprit.autoloc.web.dto.ContratDTO;
 import tn.esprit.autoloc.web.dto.ContratResponseDto;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public interface IContratService {
@@ -11,4 +13,5 @@ public interface IContratService {
     List<ContratResponseDto> findAll();
     ContratResponseDto update(Long id, ContratRequestDto contrat);
     void deleteById(Long id);
+    ContratDTO affecterContratAReservation(LocalDate dateSignature, LocalDate dateDebut, LocalDate dateFin);
 }

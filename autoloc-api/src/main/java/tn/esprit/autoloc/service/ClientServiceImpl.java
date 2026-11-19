@@ -20,6 +20,7 @@ public class ClientServiceImpl implements IClientService {
 
     @Override
     public ClientResponseDto create(ClientRequestDto dto) {
+        validateUniqueFields(dto.email(), dto.numPermis(), null);
         Client client = clientMapper.toEntity(dto);
         return clientMapper.toResponse(clientRepository.save(client));
     }
@@ -37,6 +38,7 @@ public class ClientServiceImpl implements IClientService {
     @Override
     public ClientResponseDto update(Long id, ClientRequestDto dto) {
         Client existant = findClientEntity(id);
+        validateUniqueFields(dto.email(), dto.numPermis(), id);
         existant.setNom(dto.nom());
         existant.setPrenom(dto.prenom());
         existant.setEmail(dto.email());
@@ -57,5 +59,28 @@ public class ClientServiceImpl implements IClientService {
     private Client findClientEntity(Long id) {
         return clientRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Client", id));
+    }
+
+    private void validateUniqueFields(String email, String numPermis, Long currentClientId) {
+        boolean emailExists = clientRepository.existsByEmailIgnoreCase(email);
+        boolean permisExists = clientRepository.existsByNumPermisIgnoreCase(numPermis);
+
+        if (currentClientId == null) {
+            if (emailExists) {
+                throw new IllegalArgumentException("Email deja utilise");
+            }
+            if (permisExists) {
+                throw new IllegalArgumentException("Numero de permis deja utilise");
+            }
+            return;
+        }
+
+        Client current = findClientEntity(currentClientId);
+        if (!current.getEmail().equalsIgnoreCase(email) && emailExists) {
+            throw new IllegalArgumentException("Email deja utilise");
+        }
+        if (!current.getNumPermis().equalsIgnoreCase(numPermis) && permisExists) {
+            throw new IllegalArgumentException("Numero de permis deja utilise");
+        }
     }
 }

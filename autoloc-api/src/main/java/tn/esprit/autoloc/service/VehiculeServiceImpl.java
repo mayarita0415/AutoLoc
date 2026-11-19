@@ -4,11 +4,14 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.domain.Equipement;
+import tn.esprit.autoloc.domain.Maintenance;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.repository.IAgenceRepository;
 import tn.esprit.autoloc.repository.IEquipementRepository;
+import tn.esprit.autoloc.repository.IMaintenanceRepository;
 import tn.esprit.autoloc.repository.IVehiculeRepository;
+import tn.esprit.autoloc.web.dto.VehiculeDTO;
 import tn.esprit.autoloc.web.dto.VehiculeRequestDto;
 import tn.esprit.autoloc.web.dto.VehiculeResponseDto;
 import tn.esprit.autoloc.web.mapper.VehiculeMapper;
@@ -24,6 +27,7 @@ public class VehiculeServiceImpl implements IVehiculeService {
     private final IVehiculeRepository vehiculeRepository;
     private final IAgenceRepository agenceRepository;
     private final IEquipementRepository equipementRepository;
+    private final IMaintenanceRepository maintenanceRepository;
     private final VehiculeMapper vehiculeMapper;
 
     @Override
@@ -56,6 +60,31 @@ public class VehiculeServiceImpl implements IVehiculeService {
             throw new ResourceNotFoundException("Vehicule", id);
         }
         vehiculeRepository.deleteById(id);
+    }
+
+    @Override
+    public VehiculeDTO affecterVehiculeAEquipement(Long idVehicule, Long idEquipement) {
+        Vehicule vehicule = findVehiculeEntity(idVehicule);
+        Equipement equipement = findEquipementEntity(idEquipement);
+
+        if (vehicule.getEquipements() == null) {
+            vehicule.setEquipements(new HashSet<>());
+        }
+        vehicule.getEquipements().add(equipement);
+
+        return vehiculeMapper.toVehiculeDto(vehiculeRepository.save(vehicule));
+    }
+
+    @Override
+    public VehiculeDTO affecterMaintenanceAvehicule(String description, String immatriculation) {
+        Maintenance maintenance = maintenanceRepository.findFirstByDescriptionIgnoreCase(description)
+                .orElseThrow(() -> new ResourceNotFoundException("Maintenance", "description: " + description));
+        Vehicule vehicule = vehiculeRepository.findFirstByImmatriculationIgnoreCase(immatriculation)
+                .orElseThrow(() -> new ResourceNotFoundException("Vehicule", "immatriculation: " + immatriculation));
+
+        maintenance.setVehicule(vehicule);
+        maintenanceRepository.save(maintenance);
+        return vehiculeMapper.toVehiculeDto(vehicule);
     }
 
     private void applyDto(Vehicule vehicule, VehiculeRequestDto dto) {

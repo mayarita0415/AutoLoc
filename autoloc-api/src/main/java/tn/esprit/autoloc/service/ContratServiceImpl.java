@@ -8,6 +8,7 @@ import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.repository.IContratRepository;
 import tn.esprit.autoloc.repository.IReservationRepository;
+import tn.esprit.autoloc.web.dto.ContratDTO;
 import tn.esprit.autoloc.web.dto.ContratRequestDto;
 import tn.esprit.autoloc.web.dto.ContratResponseDto;
 import tn.esprit.autoloc.web.dto.PaiementCreateDto;
@@ -16,6 +17,7 @@ import tn.esprit.autoloc.web.mapper.PaiementMapper;
 
 import java.util.HashSet;
 import java.util.List;
+import java.time.LocalDate;
 import java.util.Set;
 
 @Service
@@ -57,6 +59,17 @@ public class ContratServiceImpl implements IContratService {
             throw new ResourceNotFoundException("Contrat", id);
         }
         contratRepository.deleteById(id);
+    }
+
+    @Override
+    public ContratDTO affecterContratAReservation(LocalDate dateSignature, LocalDate dateDebut, LocalDate dateFin) {
+        Contrat contrat = contratRepository.findFirstByDateSignature(dateSignature)
+                .orElseThrow(() -> new ResourceNotFoundException("Contrat", "dateSignature: " + dateSignature));
+        Reservation reservation = reservationRepository.findFirstByDateDebutAndDateFin(dateDebut, dateFin)
+                .orElseThrow(() -> new ResourceNotFoundException("Reservation", "dates: " + dateDebut + " -> " + dateFin));
+
+        contrat.setReservation(reservation);
+        return contratMapper.toContratDto(contratRepository.save(contrat));
     }
 
     private void applyDto(Contrat contrat, ContratRequestDto dto, boolean includePaiements) {

@@ -14,6 +14,7 @@ import tn.esprit.autoloc.web.dto.ClientRequestDto;
 import tn.esprit.autoloc.web.dto.ClientResponseDto;
 
 import java.util.List;
+import tn.esprit.autoloc.web.dto.TopClientDTO;
 
 @RestController
 @RequestMapping("/clients")
@@ -71,5 +72,11 @@ public class ClientController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteById(@PathVariable Long id) {
         clientService.deleteById(id);
+    }
+
+    @Operation(summary = "JPQL 4 - Top 5 clients par nombre de reservations")
+    @GetMapping("/top5")
+    public List<TopClientDTO> top5Clients() {
+        return clientService.top5Clients();
     }
 }

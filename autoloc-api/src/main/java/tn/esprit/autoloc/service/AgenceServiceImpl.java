@@ -2,6 +2,7 @@ package tn.esprit.autoloc.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.repository.IAgenceRepository;
@@ -10,8 +11,11 @@ import tn.esprit.autoloc.web.dto.AgenceResponseDto;
 import tn.esprit.autoloc.web.mapper.AgenceMapper;
 
 import java.util.List;
+import java.math.BigDecimal;
+import tn.esprit.autoloc.web.dto.ChiffreAffairesAgenceDTO;
 
 @Service
+@Transactional
 @RequiredArgsConstructor
 public class AgenceServiceImpl implements IAgenceService {
 
@@ -55,5 +59,18 @@ public class AgenceServiceImpl implements IAgenceService {
     private Agence findAgenceEntity(Long id) {
         return agenceRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Agence", id));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<AgenceResponseDto> agencesAvecContratSuperieurA(BigDecimal montant) {
+        return agenceRepository.findDistinctByVehicules_Reservations_Contrat_MontantTotalGreaterThan(montant)
+                .stream().map(agenceMapper::toResponse).toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ChiffreAffairesAgenceDTO> chiffreAffairesParAgence() {
+        return agenceRepository.chiffreAffairesParAgence();
     }
 }

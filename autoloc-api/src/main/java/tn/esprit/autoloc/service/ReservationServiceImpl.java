@@ -2,6 +2,7 @@ package tn.esprit.autoloc.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Client;
 import tn.esprit.autoloc.domain.Contrat;
 import tn.esprit.autoloc.domain.Paiement;
@@ -14,16 +15,18 @@ import tn.esprit.autoloc.repository.IReservationRepository;
 import tn.esprit.autoloc.repository.IVehiculeRepository;
 import tn.esprit.autoloc.web.dto.PaiementCreateDto;
 import tn.esprit.autoloc.web.dto.ReservationRequestDto;
-import tn.esprit.autoloc.web.dto.ReservationResponseDto;
+import tn.esprit.autoloc.web.dto.ReservationResponseDTO;
 import tn.esprit.autoloc.web.dto.ReservationWithContratRequestDTO;
 import tn.esprit.autoloc.web.mapper.PaiementMapper;
 import tn.esprit.autoloc.web.mapper.ReservationMapper;
 
 import java.util.HashSet;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Set;
 
 @Service
+@Transactional
 @RequiredArgsConstructor
 public class ReservationServiceImpl implements IReservationService {
 
@@ -35,7 +38,7 @@ public class ReservationServiceImpl implements IReservationService {
     private final ReservationMapper reservationMapper;
 
     @Override
-    public ReservationResponseDto create(ReservationRequestDto dto) {
+    public ReservationResponseDTO create(ReservationRequestDto dto) {
         validateBusinessRules(dto);
         Reservation reservation = new Reservation();
         applyDto(reservation, dto);
@@ -43,17 +46,17 @@ public class ReservationServiceImpl implements IReservationService {
     }
 
     @Override
-    public ReservationResponseDto findById(Long id) {
+    public ReservationResponseDTO findById(Long id) {
         return reservationMapper.toResponse(findReservationEntity(id));
     }
 
     @Override
-    public List<ReservationResponseDto> findAll() {
+    public List<ReservationResponseDTO> findAll() {
         return reservationRepository.findAll().stream().map(reservationMapper::toResponse).toList();
     }
 
     @Override
-    public ReservationResponseDto update(Long id, ReservationRequestDto dto) {
+    public ReservationResponseDTO update(Long id, ReservationRequestDto dto) {
         validateBusinessRules(dto);
         Reservation existante = findReservationEntity(id);
         applyDto(existante, dto);
@@ -69,18 +72,20 @@ public class ReservationServiceImpl implements IReservationService {
     }
 
     @Override
-    public ReservationResponseDto affecterReservationAClient(Long idReservation, String nom, String prenom) {
+    public ReservationResponseDTO affecterReservationAClient(Long idReservation, String nom, String prenom) {
         Reservation reservation = findReservationEntity(idReservation);
-        Client client = clientRepository.findFirstByNomIgnoreCaseAndPrenomIgnoreCase(nom, prenom)
-                .orElseThrow(() -> new ResourceNotFoundException("Client", "nom/prenom: " + nom + " " + prenom));
+        List<Client> clients = clientRepository.findByNomIgnoreCaseAndPrenomIgnoreCase(nom, prenom);
+        if (clients.isEmpty()) throw new ResourceNotFoundException("Client", nom + " " + prenom);
+        if (clients.size() > 1) throw new IllegalArgumentException("Plusieurs clients correspondent a ce nom et prenom");
+        Client client = clients.get(0);
         reservation.setClient(client);
         return reservationMapper.toResponse(reservationRepository.save(reservation));
     }
 
     @Override
-    public ReservationResponseDto creerReservationEtContratAssocie(ReservationWithContratRequestDTO requestDTO) {
-        if (requestDTO.dateFin().isBefore(requestDTO.dateDebut())) {
-            throw new IllegalArgumentException("La date de fin ne peut pas etre anterieure a la date de debut");
+    public ReservationResponseDTO creerReservationEtContratAssocie(ReservationWithContratRequestDTO requestDTO) {
+        if (!requestDTO.dateFin().isAfter(requestDTO.dateDebut())) {
+            throw new IllegalArgumentException("La date de fin doit etre strictement posterieure a la date de debut");
         }
 
         Reservation reservation = new Reservation();
@@ -97,7 +102,8 @@ public class ReservationServiceImpl implements IReservationService {
         contrat.setValide(requestDTO.valide());
         contrat.setReservation(savedReservation);
         contrat.setPaiements(buildPaiements(requestDTO.paiements(), contrat));
-        contratRepository.save(contrat);
+        Contrat savedContrat = contratRepository.save(contrat);
+        savedReservation.setContrat(savedContrat);
 
         return reservationMapper.toResponse(savedReservation);
     }
@@ -107,12 +113,12 @@ public class ReservationServiceImpl implements IReservationService {
         reservation.setDateFin(dto.dateFin());
         reservation.setStatut(dto.statut());
         reservation.setVehicule(findVehiculeEntity(dto.vehiculeId()));
-        reservation.setClient(findClientEntity(dto.clientId()));
+        reservation.setClient(dto.clientId() == null ? null : findClientEntity(dto.clientId()));
     }
 
     private void validateBusinessRules(ReservationRequestDto dto) {
-        if (dto.dateFin().isBefore(dto.dateDebut())) {
-            throw new IllegalArgumentException("La date de fin ne peut pas etre anterieure a la date de debut");
+        if (!dto.dateFin().isAfter(dto.dateDebut())) {
+            throw new IllegalArgumentException("La date de fin doit etre strictement posterieure a la date de debut");
         }
     }
 
@@ -143,5 +149,14 @@ public class ReservationServiceImpl implements IReservationService {
     private Client findClientEntity(Long id) {
         return clientRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Client", id));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationResponseDTO> reservationsParClientVehicule(Long idClient, Long idVehicule,
+                                                                    LocalDate debut, LocalDate fin) {
+        if (fin.isBefore(debut)) throw new IllegalArgumentException("Periode invalide");
+        return reservationRepository.findByClient_IdClientAndVehicule_IdVehiculeAndDateFinBetweenOrderByDateFinDesc(
+                idClient, idVehicule, debut, fin).stream().map(reservationMapper::toResponse).toList();
     }
 }

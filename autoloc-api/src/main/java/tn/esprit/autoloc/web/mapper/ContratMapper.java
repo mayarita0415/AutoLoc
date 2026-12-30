@@ -28,6 +28,7 @@ public class ContratMapper {
                 contrat.getMontantTotal(),
                 contrat.getValide(),
                 reservationId,
+                contrat.getReservation() == null ? null : contrat.getReservation().getDateFin(),
                 paiements
         );
     }
@@ -44,6 +45,7 @@ public class ContratMapper {
                 contrat.getMontantTotal(),
                 contrat.getValide(),
                 reservationId,
+                contrat.getReservation() == null ? null : contrat.getReservation().getDateFin(),
                 paiements
         );
     }

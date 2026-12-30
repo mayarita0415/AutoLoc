@@ -14,6 +14,9 @@ import tn.esprit.autoloc.web.dto.VehiculeRequestDto;
 import tn.esprit.autoloc.web.dto.VehiculeResponseDto;
 
 import java.util.List;
+import java.time.LocalDate;
+import tn.esprit.autoloc.domain.CategorieVehicule;
+import org.springframework.format.annotation.DateTimeFormat;
 
 @RestController
 @RequestMapping("/vehicules")
@@ -81,5 +84,14 @@ public class VehiculeController {
             @RequestParam String description,
             @RequestParam String immatriculation) {
         return vehiculeService.affecterMaintenanceAvehicule(description, immatriculation);
+    }
+
+    @Operation(summary = "JPQL 1 - Vehicules disponibles sans reservation chevauchante")
+    @GetMapping("/disponibles")
+    public List<VehiculeResponseDto> vehiculesDisponibles(
+            @RequestParam String ville, @RequestParam CategorieVehicule categorie,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate debut,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fin) {
+        return vehiculeService.vehiculesDisponibles(ville, categorie, debut, fin);
     }
 }

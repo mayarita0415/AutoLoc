@@ -2,6 +2,7 @@ package tn.esprit.autoloc.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Maintenance;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
@@ -14,6 +15,7 @@ import tn.esprit.autoloc.web.mapper.MaintenanceMapper;
 import java.util.List;
 
 @Service
+@Transactional
 @RequiredArgsConstructor
 public class MaintenanceServiceImpl implements IMaintenanceService {
 
@@ -59,7 +61,7 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
         maintenance.setDateDebut(dto.dateDebut());
         maintenance.setDateFin(dto.dateFin());
         maintenance.setDescription(dto.description());
-        maintenance.setVehicule(findVehiculeEntity(dto.vehiculeId()));
+        maintenance.setVehicule(dto.vehiculeId() == null ? null : findVehiculeEntity(dto.vehiculeId()));
     }
 
     private void validateBusinessRules(MaintenanceRequestDto dto) {

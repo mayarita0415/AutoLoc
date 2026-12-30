@@ -9,10 +9,10 @@ import tn.esprit.autoloc.domain.StatutReservation;
 import java.util.Collection;
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Optional;
+
 
 public interface IReservationRepository extends JpaRepository<Reservation, Long> {
-	Optional<Reservation> findFirstByDateDebutAndDateFin(LocalDate dateDebut, LocalDate dateFin);
+	List<Reservation> findByDateDebutAndDateFin(LocalDate dateDebut, LocalDate dateFin);
 
 	@Query("""
 		select r from Reservation r
@@ -22,5 +22,11 @@ public interface IReservationRepository extends JpaRepository<Reservation, Long>
 	List<Reservation> findReservationsToClose(
 			@Param("dateReference") LocalDate dateReference,
 			@Param("statutsExclus") Collection<StatutReservation> statutsExclus);
-}
 
+    // Keyword 2 : filtre sur client, vehicule et date de fin, tri decroissant.
+    List<Reservation> findByClient_IdClientAndVehicule_IdVehiculeAndDateFinBetweenOrderByDateFinDesc(
+            Long idClient, Long idVehicule, LocalDate debut, LocalDate fin);
+
+    boolean existsByVehicule_IdVehiculeAndStatutAndDateDebutLessThanEqualAndDateFinGreaterThan(
+            Long idVehicule, StatutReservation statut, LocalDate debut, LocalDate fin);
+}

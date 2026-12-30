@@ -1,0 +1,154 @@
+2026-12-30T23:41:16.953+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-3] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : AgenceServiceImpl.create(..)
+2026-12-30T23:41:17.071+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-3] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : AgenceServiceImpl.create(..) (type=AgenceResponseDto)
+2026-12-30T23:41:17.072+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-3] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : AgenceServiceImpl.create(..)
+2026-12-30T23:41:17.072+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-3] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] AgenceServiceImpl.create(..) - duree 120 ms
+2026-12-30T23:41:17.123+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-4] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : AgenceServiceImpl.create(..)
+2026-12-30T23:41:17.126+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-4] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : AgenceServiceImpl.create(..) (type=AgenceResponseDto)
+2026-12-30T23:41:17.127+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-4] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : AgenceServiceImpl.create(..)
+2026-12-30T23:41:17.127+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-4] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] AgenceServiceImpl.create(..) - duree 3 ms
+2026-12-30T23:41:17.206+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-5] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : ClientServiceImpl.create(..)
+2026-12-30T23:41:17.304+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-5] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : ClientServiceImpl.create(..) (type=ClientResponseDto)
+2026-12-30T23:41:17.304+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-5] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : ClientServiceImpl.create(..)
+2026-12-30T23:41:17.305+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-5] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] ClientServiceImpl.create(..) - duree 99 ms
+2026-12-30T23:41:17.349+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-6] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : ClientServiceImpl.create(..)
+2026-12-30T23:41:17.356+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-6] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : ClientServiceImpl.create(..) (type=ClientResponseDto)
+2026-12-30T23:41:17.356+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-6] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : ClientServiceImpl.create(..)
+2026-12-30T23:41:17.356+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-6] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] ClientServiceImpl.create(..) - duree 7 ms
+2026-12-30T23:41:17.417+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-7] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : VehiculeServiceImpl.create(..)
+2026-12-30T23:41:17.464+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-7] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : VehiculeServiceImpl.create(..) (type=VehiculeResponseDto)
+2026-12-30T23:41:17.464+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-7] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : VehiculeServiceImpl.create(..)
+2026-12-30T23:41:17.464+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-7] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] VehiculeServiceImpl.create(..) - duree 47 ms
+2026-12-30T23:41:17.505+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-8] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : VehiculeServiceImpl.create(..)
+2026-12-30T23:41:17.510+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-8] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : VehiculeServiceImpl.create(..) (type=VehiculeResponseDto)
+2026-12-30T23:41:17.510+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-8] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : VehiculeServiceImpl.create(..)
+2026-12-30T23:41:17.510+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-8] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] VehiculeServiceImpl.create(..) - duree 5 ms
+2026-12-30T23:41:17.541+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-9] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : VehiculeServiceImpl.create(..)
+2026-12-30T23:41:17.549+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-9] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : VehiculeServiceImpl.create(..) (type=VehiculeResponseDto)
+2026-12-30T23:41:17.549+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-9] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : VehiculeServiceImpl.create(..)
+2026-12-30T23:41:17.549+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-9] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] VehiculeServiceImpl.create(..) - duree 8 ms
+2026-12-30T23:41:17.596+01:00  INFO 5 --- [autoloc-api] [io-8081-exec-10] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : EquipementServiceImpl.create(..)
+2026-12-30T23:41:17.604+01:00  INFO 5 --- [autoloc-api] [io-8081-exec-10] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : EquipementServiceImpl.create(..) (type=EquipementResponseDto)
+2026-12-30T23:41:17.604+01:00  INFO 5 --- [autoloc-api] [io-8081-exec-10] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : EquipementServiceImpl.create(..)
+2026-12-30T23:41:17.604+01:00  INFO 5 --- [autoloc-api] [io-8081-exec-10] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] EquipementServiceImpl.create(..) - duree 8 ms
+2026-12-30T23:41:17.656+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-1] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : MaintenanceServiceImpl.create(..)
+2026-12-30T23:41:17.661+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-1] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : MaintenanceServiceImpl.create(..) (type=MaintenanceResponseDto)
+2026-12-30T23:41:17.661+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-1] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : MaintenanceServiceImpl.create(..)
+2026-12-30T23:41:17.661+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-1] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] MaintenanceServiceImpl.create(..) - duree 5 ms
+2026-12-30T23:41:17.693+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-2] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : ReservationServiceImpl.create(..)
+2026-12-30T23:41:17.702+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-2] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : ReservationServiceImpl.create(..) (type=ReservationResponseDTO)
+2026-12-30T23:41:17.703+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-2] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : ReservationServiceImpl.create(..)
+2026-12-30T23:41:17.703+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-2] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] ReservationServiceImpl.create(..) - duree 10 ms
+2026-12-30T23:41:17.749+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-3] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : ContratServiceImpl.create(..)
+2026-12-30T23:41:17.754+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-3] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : ContratServiceImpl.create(..) (type=ContratResponseDto)
+2026-12-30T23:41:17.754+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-3] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : ContratServiceImpl.create(..)
+2026-12-30T23:41:17.754+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-3] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] ContratServiceImpl.create(..) - duree 5 ms
+2026-12-30T23:41:17.782+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-4] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : ReservationServiceImpl.create(..)
+2026-12-30T23:41:17.795+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-4] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : ReservationServiceImpl.create(..) (type=ReservationResponseDTO)
+2026-12-30T23:41:17.795+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-4] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : ReservationServiceImpl.create(..)
+2026-12-30T23:41:17.795+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-4] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] ReservationServiceImpl.create(..) - duree 13 ms
+2026-12-30T23:41:17.822+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-5] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : ReservationServiceImpl.affecterReservationAClient(..)
+2026-12-30T23:41:17.850+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-5] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : ReservationServiceImpl.affecterReservationAClient(..) (type=ReservationResponseDTO)
+2026-12-30T23:41:17.850+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-5] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : ReservationServiceImpl.affecterReservationAClient(..)
+2026-12-30T23:41:17.851+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-5] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] ReservationServiceImpl.affecterReservationAClient(..) - duree 28 ms
+2026-12-30T23:41:17.871+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-6] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : VehiculeServiceImpl.affecterVehiculeAEquipement(..)
+2026-12-30T23:41:17.899+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-6] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : VehiculeServiceImpl.affecterVehiculeAEquipement(..) (type=VehiculeDTO)
+2026-12-30T23:41:17.900+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-6] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : VehiculeServiceImpl.affecterVehiculeAEquipement(..)
+2026-12-30T23:41:17.900+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-6] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] VehiculeServiceImpl.affecterVehiculeAEquipement(..) - duree 28 ms
+2026-12-30T23:41:17.922+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-7] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : VehiculeServiceImpl.affecterMaintenanceAvehicule(..)
+2026-12-30T23:41:17.939+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-7] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : VehiculeServiceImpl.affecterMaintenanceAvehicule(..) (type=VehiculeDTO)
+2026-12-30T23:41:17.939+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-7] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : VehiculeServiceImpl.affecterMaintenanceAvehicule(..)
+2026-12-30T23:41:17.939+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-7] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] VehiculeServiceImpl.affecterMaintenanceAvehicule(..) - duree 17 ms
+2026-12-30T23:41:17.964+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-8] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : MaintenanceServiceImpl.findById(..)
+2026-12-30T23:41:17.969+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-8] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : MaintenanceServiceImpl.findById(..) (type=MaintenanceResponseDto)
+2026-12-30T23:41:17.970+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-8] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : MaintenanceServiceImpl.findById(..)
+2026-12-30T23:41:17.970+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-8] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] MaintenanceServiceImpl.findById(..) - duree 6 ms
+2026-12-30T23:41:18.001+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-9] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : ContratServiceImpl.affecterContratAReservation(..)
+2026-12-30T23:41:18.030+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-9] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : ContratServiceImpl.affecterContratAReservation(..) (type=ContratDTO)
+2026-12-30T23:41:18.030+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-9] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : ContratServiceImpl.affecterContratAReservation(..)
+2026-12-30T23:41:18.030+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-9] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] ContratServiceImpl.affecterContratAReservation(..) - duree 29 ms
+2026-12-30T23:41:18.077+01:00  INFO 5 --- [autoloc-api] [io-8081-exec-10] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : ReservationServiceImpl.creerReservationEtContratAssocie(..)
+2026-12-30T23:41:18.086+01:00  INFO 5 --- [autoloc-api] [io-8081-exec-10] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : ReservationServiceImpl.creerReservationEtContratAssocie(..) (type=ReservationResponseDTO)
+2026-12-30T23:41:18.086+01:00  INFO 5 --- [autoloc-api] [io-8081-exec-10] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : ReservationServiceImpl.creerReservationEtContratAssocie(..)
+2026-12-30T23:41:18.086+01:00  INFO 5 --- [autoloc-api] [io-8081-exec-10] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] ReservationServiceImpl.creerReservationEtContratAssocie(..) - duree 9 ms
+2026-12-30T23:41:18.115+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-1] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : ContratServiceImpl.findById(..)
+2026-12-30T23:41:18.126+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-1] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : ContratServiceImpl.findById(..) (type=ContratResponseDto)
+2026-12-30T23:41:18.126+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-1] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : ContratServiceImpl.findById(..)
+2026-12-30T23:41:18.126+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-1] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] ContratServiceImpl.findById(..) - duree 11 ms
+2026-12-30T23:41:18.154+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-2] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : ReservationServiceImpl.findById(..)
+2026-12-30T23:41:18.158+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-2] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : ReservationServiceImpl.findById(..) (type=ReservationResponseDTO)
+2026-12-30T23:41:18.158+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-2] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : ReservationServiceImpl.findById(..)
+2026-12-30T23:41:18.159+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-2] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] ReservationServiceImpl.findById(..) - duree 5 ms
+2026-12-30T23:41:18.192+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-3] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : ContratServiceImpl.contratsParClient(..)
+2026-12-30T23:41:18.206+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-3] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : ContratServiceImpl.contratsParClient(..) (type=ListN)
+2026-12-30T23:41:18.206+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-3] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : ContratServiceImpl.contratsParClient(..)
+2026-12-30T23:41:18.206+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-3] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] ContratServiceImpl.contratsParClient(..) - duree 14 ms
+2026-12-30T23:41:18.256+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-4] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : ReservationServiceImpl.reservationsParClientVehicule(..)
+2026-12-30T23:41:18.269+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-4] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : ReservationServiceImpl.reservationsParClientVehicule(..) (type=ListN)
+2026-12-30T23:41:18.269+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-4] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : ReservationServiceImpl.reservationsParClientVehicule(..)
+2026-12-30T23:41:18.269+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-4] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] ReservationServiceImpl.reservationsParClientVehicule(..) - duree 12 ms
+2026-12-30T23:41:18.289+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-5] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : AgenceServiceImpl.agencesAvecContratSuperieurA(..)
+2026-12-30T23:41:18.297+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-5] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : AgenceServiceImpl.agencesAvecContratSuperieurA(..) (type=ListN)
+2026-12-30T23:41:18.297+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-5] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : AgenceServiceImpl.agencesAvecContratSuperieurA(..)
+2026-12-30T23:41:18.297+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-5] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] AgenceServiceImpl.agencesAvecContratSuperieurA(..) - duree 8 ms
+2026-12-30T23:41:18.319+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-6] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : VehiculeServiceImpl.vehiculesDisponibles(..)
+2026-12-30T23:41:18.345+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-6] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : VehiculeServiceImpl.vehiculesDisponibles(..) (type=ListN)
+2026-12-30T23:41:18.345+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-6] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : VehiculeServiceImpl.vehiculesDisponibles(..)
+2026-12-30T23:41:18.345+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-6] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] VehiculeServiceImpl.vehiculesDisponibles(..) - duree 26 ms
+2026-12-30T23:41:18.366+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-7] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : AgenceServiceImpl.chiffreAffairesParAgence()
+2026-12-30T23:41:18.385+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-7] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : AgenceServiceImpl.chiffreAffairesParAgence() (type=ArrayList)
+2026-12-30T23:41:18.386+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-7] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : AgenceServiceImpl.chiffreAffairesParAgence()
+2026-12-30T23:41:18.386+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-7] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] AgenceServiceImpl.chiffreAffairesParAgence() - duree 19 ms
+2026-12-30T23:41:18.408+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-8] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : ContratServiceImpl.contratsArrivantAEcheance(..)
+2026-12-30T23:41:18.426+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-8] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : ContratServiceImpl.contratsArrivantAEcheance(..) (type=ListN)
+2026-12-30T23:41:18.426+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-8] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : ContratServiceImpl.contratsArrivantAEcheance(..)
+2026-12-30T23:41:18.426+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-8] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] ContratServiceImpl.contratsArrivantAEcheance(..) - duree 18 ms
+2026-12-30T23:41:18.446+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-9] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : ClientServiceImpl.top5Clients()
+2026-12-30T23:41:18.458+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-9] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : ClientServiceImpl.top5Clients() (type=ArrayList)
+2026-12-30T23:41:18.458+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-9] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : ClientServiceImpl.top5Clients()
+2026-12-30T23:41:18.458+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-9] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] ClientServiceImpl.top5Clients() - duree 12 ms
+2026-12-30T23:41:18.479+01:00  INFO 5 --- [autoloc-api] [io-8081-exec-10] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : ContratSchedulerService.identifierContratsProchesEcheance()
+2026-12-30T23:41:18.479+01:00  INFO 5 --- [autoloc-api] [io-8081-exec-10] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : ContratServiceImpl.contratsArrivantAEcheance(..)
+2026-12-30T23:41:18.485+01:00  INFO 5 --- [autoloc-api] [io-8081-exec-10] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : ContratServiceImpl.contratsArrivantAEcheance(..) (type=ListN)
+2026-12-30T23:41:18.485+01:00  INFO 5 --- [autoloc-api] [io-8081-exec-10] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : ContratServiceImpl.contratsArrivantAEcheance(..)
+2026-12-30T23:41:18.485+01:00  INFO 5 --- [autoloc-api] [io-8081-exec-10] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] ContratServiceImpl.contratsArrivantAEcheance(..) - duree 5 ms
+2026-12-30T23:41:18.485+01:00  INFO 5 --- [autoloc-api] [io-8081-exec-10] t.e.a.service.ContratSchedulerService    : [Scheduler-Contrat] 1 contrat(s) arrivent a echeance sous 48h.
+2026-12-30T23:41:18.485+01:00  INFO 5 --- [autoloc-api] [io-8081-exec-10] t.e.a.service.ContratSchedulerService    : [Scheduler-Contrat] contratId=2 reservationId=3 dateFin=2027-01-01
+2026-12-30T23:41:18.485+01:00  INFO 5 --- [autoloc-api] [io-8081-exec-10] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : ContratSchedulerService.identifierContratsProchesEcheance() (type=ListN)
+2026-12-30T23:41:18.485+01:00  INFO 5 --- [autoloc-api] [io-8081-exec-10] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : ContratSchedulerService.identifierContratsProchesEcheance()
+2026-12-30T23:41:18.485+01:00  INFO 5 --- [autoloc-api] [io-8081-exec-10] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] ContratSchedulerService.identifierContratsProchesEcheance() - duree 6 ms
+2026-12-30T23:41:18.508+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-1] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : VehiculeServiceImpl.findById(..)
+2026-12-30T23:41:18.513+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-1] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : VehiculeServiceImpl.findById(..) (type=VehiculeResponseDto)
+2026-12-30T23:41:18.514+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-1] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : VehiculeServiceImpl.findById(..)
+2026-12-30T23:41:18.514+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-1] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] VehiculeServiceImpl.findById(..) - duree 5 ms
+2026-12-30T23:41:18.533+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-2] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : ReservationServiceImpl.findById(..)
+2026-12-30T23:41:18.536+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-2] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : ReservationServiceImpl.findById(..) (type=ReservationResponseDTO)
+2026-12-30T23:41:18.536+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-2] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : ReservationServiceImpl.findById(..)
+2026-12-30T23:41:18.537+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-2] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] ReservationServiceImpl.findById(..) - duree 3 ms
+2026-12-30T23:41:18.556+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-3] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : VehiculeSchedulerService.cloturerLocationsEtLibererVehicules()
+2026-12-30T23:41:18.564+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-3] t.e.a.service.VehiculeSchedulerService   : [Scheduler-Vehicule] reservationId=2 -> TERMINEE
+2026-12-30T23:41:18.570+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-3] t.e.a.service.VehiculeSchedulerService   : [Scheduler-Vehicule] vehiculeId=3 -> DISPONIBLE
+2026-12-30T23:41:18.570+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-3] t.e.a.service.VehiculeSchedulerService   : [Scheduler-Vehicule] 1 reservation(s) cloturee(s), 1 vehicule(s) libere(s).
+2026-12-30T23:41:18.572+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-3] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : VehiculeSchedulerService.cloturerLocationsEtLibererVehicules() (type=ClotureLocationsDTO)
+2026-12-30T23:41:18.572+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-3] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : VehiculeSchedulerService.cloturerLocationsEtLibererVehicules()
+2026-12-30T23:41:18.572+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-3] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] VehiculeSchedulerService.cloturerLocationsEtLibererVehicules() - duree 15 ms
+2026-12-30T23:41:18.591+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-4] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : ReservationServiceImpl.findById(..)
+2026-12-30T23:41:18.595+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-4] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : ReservationServiceImpl.findById(..) (type=ReservationResponseDTO)
+2026-12-30T23:41:18.595+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-4] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : ReservationServiceImpl.findById(..)
+2026-12-30T23:41:18.595+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-4] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] ReservationServiceImpl.findById(..) - duree 4 ms
+2026-12-30T23:41:18.612+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-5] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : VehiculeServiceImpl.findById(..)
+2026-12-30T23:41:18.616+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-5] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : VehiculeServiceImpl.findById(..) (type=VehiculeResponseDto)
+2026-12-30T23:41:18.616+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-5] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : VehiculeServiceImpl.findById(..)
+2026-12-30T23:41:18.616+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-5] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] VehiculeServiceImpl.findById(..) - duree 3 ms
+2026-12-30T23:41:18.635+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-6] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : VehiculeSchedulerService.cloturerLocationsEtLibererVehicules()
+2026-12-30T23:41:18.638+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-6] t.e.a.service.VehiculeSchedulerService   : [Scheduler-Vehicule] 0 reservation(s) cloturee(s), 0 vehicule(s) libere(s).
+2026-12-30T23:41:18.641+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-6] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : VehiculeSchedulerService.cloturerLocationsEtLibererVehicules() (type=ClotureLocationsDTO)
+2026-12-30T23:41:18.641+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-6] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : VehiculeSchedulerService.cloturerLocationsEtLibererVehicules()
+2026-12-30T23:41:18.641+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-6] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] VehiculeSchedulerService.cloturerLocationsEtLibererVehicules() - duree 6 ms
+2026-12-30T23:41:18.661+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-7] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : ReservationServiceImpl.affecterReservationAClient(..)
+2026-12-30T23:41:18.665+01:00  WARN 5 --- [autoloc-api] [nio-8081-exec-7] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterThrowing] Echec : ReservationServiceImpl.affecterReservationAClient(..) (ResourceNotFoundException)
+2026-12-30T23:41:18.665+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-7] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : ReservationServiceImpl.affecterReservationAClient(..)
+2026-12-30T23:41:18.665+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-7] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] ReservationServiceImpl.affecterReservationAClient(..) - duree 4 ms
+2026-12-30T23:41:18.695+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-8] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : VehiculeServiceImpl.vehiculesDisponibles(..)
+2026-12-30T23:41:18.696+01:00  WARN 5 --- [autoloc-api] [nio-8081-exec-8] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterThrowing] Echec : VehiculeServiceImpl.vehiculesDisponibles(..) (IllegalArgumentException)
+2026-12-30T23:41:18.696+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-8] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : VehiculeServiceImpl.vehiculesDisponibles(..)
+2026-12-30T23:41:18.697+01:00  INFO 5 --- [autoloc-api] [nio-8081-exec-8] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] VehiculeServiceImpl.vehiculesDisponibles(..) - duree 1 ms

@@ -1,0 +1,14 @@
+-------------------------------------------------------------------------------
+Test set: tn.esprit.autoloc.AutolocApiApplicationTests
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 19.22 s -- in tn.esprit.autoloc.AutolocApiApplicationTests
+[INFO] 
+[INFO] --- spring-boot:3.5.6:repackage (repackage) @ autoloc-api ---
+[INFO] Replacing main artifact /workspace/scratch/8fc675285de6/work/AutoLoc/autoloc-api/target/autoloc-api-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /workspace/scratch/8fc675285de6/work/AutoLoc/autoloc-api/target/autoloc-api-0.0.1-SNAPSHOT.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  26.900 s
+[INFO] Finished at: 2026-12-30T23:40:52+01:00
+[INFO] ------------------------------------------------------------------------

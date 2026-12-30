@@ -1,0 +1,198 @@
+(node:87) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+AutoLoc - Validation TP complete
+
+❏ 01 - Donnees de test (dans cet ordre)
+↳ 01 Agence Tunis
+  POST http://localhost:8081/api/agences [201 Created, 286B, 251ms]
+  ✓  HTTP 201
+
+↳ 02 Agence sans contrat
+  POST http://localhost:8081/api/agences [201 Created, 274B, 11ms]
+  ✓  HTTP 201
+
+↳ 03 Client principal
+  POST http://localhost:8081/api/clients [201 Created, 339B, 161ms]
+  ✓  HTTP 201
+
+↳ 04 Deuxieme client
+  POST http://localhost:8081/api/clients [201 Created, 336B, 19ms]
+  ✓  HTTP 201
+
+↳ 05 Vehicule reserve
+  POST http://localhost:8081/api/vehicules [201 Created, 372B, 80ms]
+  ✓  HTTP 201
+
+↳ 06 Vehicule libre
+  POST http://localhost:8081/api/vehicules [201 Created, 372B, 14ms]
+  ✓  HTTP 201
+
+↳ 07 Vehicule loue a restituer
+  POST http://localhost:8081/api/vehicules [201 Created, 366B, 18ms]
+  ✓  HTTP 201
+
+↳ 08 Equipement GPS
+  POST http://localhost:8081/api/equipements [201 Created, 203B, 32ms]
+  ✓  HTTP 201
+
+↳ 09 Maintenance sans vehicule
+  POST http://localhost:8081/api/maintenances [201 Created, 288B, 33ms]
+  ✓  HTTP 201
+
+↳ 10 Reservation future sans client
+  POST http://localhost:8081/api/reservations [201 Created, 305B, 28ms]
+  ✓  HTTP 201
+  ✓  Reservation independante
+
+↳ 11 Contrat sans reservation
+  POST http://localhost:8081/api/contrats [201 Created, 308B, 32ms]
+  ✓  HTTP 201
+
+↳ 12 Reservation terminee dans le passe
+  POST http://localhost:8081/api/reservations [201 Created, 302B, 25ms]
+  ✓  HTTP 201
+
+❏ 02 - Cinq affectations
+↳ A1 Affecter reservation a client
+  PATCH http://localhost:8081/api/reservations/1/affecter-client?nom=Clientmyapym8o&prenom=Mayar [200 OK, 297B, 38ms]
+  ✓  HTTP 200
+  ✓  clientId correct
+
+↳ A2 Affecter vehicule a equipement
+  PATCH http://localhost:8081/api/vehicules/1/equipements/1 [200 OK, 371B, 37ms]
+  ✓  HTTP 200
+  ✓  equipementIds contient ID
+
+↳ A3 Affecter maintenance a vehicule
+  PATCH http://localhost:8081/api/vehicules/affecter-maintenance?description=Revision-myapym8o&immatriculation=LIB-myapym8o [200 OK, 371B, 23ms]
+  ✓  HTTP 200
+  ✓  maintenanceIds contient ID
+
+↳ Verification maintenance
+  GET http://localhost:8081/api/maintenances/1 [200 OK, 280B, 14ms]
+  ✓  HTTP 200
+  ✓  vehiculeId correct
+
+↳ A4 Affecter contrat a reservation
+  PATCH http://localhost:8081/api/contrats/affecter-reservation?dateSignature=2026-12-20&dateDebut=2027-01-04&dateFin=2027-01-07 [200 OK, 311B, 42ms]
+  ✓  HTTP 200
+  ✓  reservationId correct
+
+↳ A5 Creer reservation + contrat
+  POST http://localhost:8081/api/reservations/avec-contrat [201 Created, 299B, 30ms]
+  ✓  HTTP 201
+  ✓  Contrat cree atomiquement
+
+↳ Verification contrat et paiement
+  GET http://localhost:8081/api/contrats/2 [200 OK, 409B, 19ms]
+  ✓  HTTP 200
+  ✓  reservationId correct
+  ✓  Paiement associe
+
+↳ Verification reservation existante
+  GET http://localhost:8081/api/reservations/1 [200 OK, 294B, 11ms]
+  ✓  HTTP 200
+  ✓  contratId correct
+
+❏ 03 - Requetes Keyword
+↳ K1 Contrats du client
+  GET http://localhost:8081/api/contrats/par-client?nom=Clientmyapym8o&prenom=Mayar [200 OK, 559B, 23ms]
+  ✓  HTTP 200
+  ✓  Deux contrats du client
+
+↳ K2 Reservations client/vehicule triees
+  GET http://localhost:8081/api/reservations/par-client-vehicule?idClient=1&idVehicule=1&debut=2026-12-30&fin=2027-01-09 [200 OK, 427B, 19ms]
+  ✓  HTTP 200
+  ✓  Tri dateFin decroissant
+
+↳ K3 Agences avec contrat > 600
+  GET http://localhost:8081/api/agences/contrats-superieurs?montant=600 [200 OK, 283B, 13ms]
+  ✓  HTTP 200
+  ✓  Agence Tunis seulement
+
+❏ 04 - Requetes JPQL
+↳ J1 Vehicules disponibles sans chevauchement
+  GET http://localhost:8081/api/vehicules/disponibles?ville=Tunis&categorie=CITADINE&debut=2027-01-04&fin=2027-01-06 [200 OK, 373B, 35ms]
+  ✓  HTTP 200
+  ✓  Vehicule libre uniquement
+
+↳ J2 Chiffre affaires par agence
+  GET http://localhost:8081/api/agences/chiffre-affaires [200 OK, 316B, 26ms]
+  ✓  HTTP 200
+  ✓  Tunis 1300 et Sousse 0
+
+↳ J3 Contrats sous 48h
+  GET http://localhost:8081/api/contrats/echeances?heures=48 [200 OK, 411B, 25ms]
+  ✓  HTTP 200
+  ✓  Contrat proche uniquement
+
+↳ J4 Top 5 clients
+  GET http://localhost:8081/api/clients/top5 [200 OK, 318B, 19ms]
+  ✓  HTTP 200
+  ✓  Classement 2 puis 1
+
+❏ 05 - Schedulers et AOP (profil demo)
+↳ S1 Contrats echeance sous 48h (logs)
+  POST http://localhost:8081/api/demo/schedulers/contrats [200 OK, 411B, 11ms]
+  ✓  HTTP 200
+  ✓  Meme resultat que JPQL
+
+↳ Avant cloture - Vehicule LOUE
+  GET http://localhost:8081/api/vehicules/3 [200 OK, 364B, 16ms]
+  ✓  HTTP 200
+  ✓  Avant : LOUE
+
+↳ Avant cloture - Reservation CONFIRMEE
+  GET http://localhost:8081/api/reservations/2 [200 OK, 297B, 9ms]
+  ✓  HTTP 200
+  ✓  Avant : CONFIRMEE
+
+↳ S2 Cloturer les locations (logs)
+  POST http://localhost:8081/api/demo/schedulers/vehicules [200 OK, 241B, 22ms]
+  ✓  HTTP 200
+  ✓  Une reservation et un vehicule
+
+↳ Apres cloture - Reservation TERMINEE
+  GET http://localhost:8081/api/reservations/2 [200 OK, 296B, 9ms]
+  ✓  HTTP 200
+  ✓  Apres : TERMINEE
+
+↳ Apres cloture - Vehicule DISPONIBLE
+  GET http://localhost:8081/api/vehicules/3 [200 OK, 370B, 8ms]
+  ✓  HTTP 200
+  ✓  Apres : DISPONIBLE
+
+↳ Relancer cloture - Idempotence
+  POST http://localhost:8081/api/demo/schedulers/vehicules [200 OK, 241B, 10ms]
+  ✓  HTTP 200
+  ✓  Aucun changement supplementaire
+
+↳ Erreur 404 - AOP AfterThrowing
+  PATCH http://localhost:8081/api/reservations/999999/affecter-client?nom=Clientmyapym8o&prenom=Mayar [404 Not Found, 307B, 15ms]
+  ✓  HTTP 404
+
+↳ Erreur 400 - Periode invalide
+  GET http://localhost:8081/api/vehicules/disponibles?ville=Tunis&categorie=CITADINE&debut=2027-01-07&fin=2027-01-04 [400 Bad Request, 268B, 10ms]
+  ✓  HTTP 400
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                36 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                36 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                60 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 1909ms                                     │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 5.91kB (approx)                           │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 32ms [min: 8ms, max: 251ms, s.d.: 45ms] │
+└────────────────────────────────────────────────────────────────┘

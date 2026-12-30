@@ -2,6 +2,7 @@ package tn.esprit.autoloc.web.mapper;
 
 import org.springframework.stereotype.Component;
 import tn.esprit.autoloc.domain.Equipement;
+import tn.esprit.autoloc.domain.Maintenance;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.web.dto.VehiculeDTO;
 import tn.esprit.autoloc.web.dto.VehiculeResponseDto;
@@ -27,7 +28,9 @@ public class VehiculeMapper {
                 vehicule.getTarifJournalier(),
                 vehicule.getStatut(),
                 agenceId,
-                equipementIds
+                equipementIds,
+                vehicule.getMaintenances() == null ? Set.of() : vehicule.getMaintenances().stream()
+                        .map(Maintenance::getIdMaintenance).collect(Collectors.toSet())
         );
     }
 
@@ -46,7 +49,9 @@ public class VehiculeMapper {
                 vehicule.getTarifJournalier(),
                 vehicule.getStatut(),
                 agenceId,
-                equipementIds
+                equipementIds,
+                vehicule.getMaintenances() == null ? Set.of() : vehicule.getMaintenances().stream()
+                        .map(Maintenance::getIdMaintenance).collect(Collectors.toSet())
         );
     }
 }

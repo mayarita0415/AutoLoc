@@ -1,17 +1,21 @@
 package tn.esprit.autoloc.service;
 
 import tn.esprit.autoloc.web.dto.ReservationRequestDto;
-import tn.esprit.autoloc.web.dto.ReservationResponseDto;
+import tn.esprit.autoloc.web.dto.ReservationResponseDTO;
 import tn.esprit.autoloc.web.dto.ReservationWithContratRequestDTO;
 
 import java.util.List;
+import java.time.LocalDate;
 
 public interface IReservationService {
-    ReservationResponseDto create(ReservationRequestDto reservation);
-    ReservationResponseDto findById(Long id);
-    List<ReservationResponseDto> findAll();
-    ReservationResponseDto update(Long id, ReservationRequestDto reservation);
+    ReservationResponseDTO create(ReservationRequestDto reservation);
+    ReservationResponseDTO findById(Long id);
+    List<ReservationResponseDTO> findAll();
+    ReservationResponseDTO update(Long id, ReservationRequestDto reservation);
     void deleteById(Long id);
-    ReservationResponseDto affecterReservationAClient(Long idReservation, String nom, String prenom);
-    ReservationResponseDto creerReservationEtContratAssocie(ReservationWithContratRequestDTO requestDTO);
+    ReservationResponseDTO affecterReservationAClient(Long idReservation, String nom, String prenom);
+    ReservationResponseDTO creerReservationEtContratAssocie(ReservationWithContratRequestDTO requestDTO);
+
+    List<ReservationResponseDTO> reservationsParClientVehicule(Long idClient, Long idVehicule,
+                                                             LocalDate debut, LocalDate fin);
 }

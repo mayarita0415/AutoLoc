@@ -2,6 +2,7 @@ package tn.esprit.autoloc.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.domain.Equipement;
 import tn.esprit.autoloc.domain.Maintenance;
@@ -17,10 +18,16 @@ import tn.esprit.autoloc.web.dto.VehiculeResponseDto;
 import tn.esprit.autoloc.web.mapper.VehiculeMapper;
 
 import java.util.HashSet;
+import java.time.LocalDate;
+import java.util.EnumSet;
+import tn.esprit.autoloc.domain.CategorieVehicule;
+import tn.esprit.autoloc.domain.StatutReservation;
+import tn.esprit.autoloc.domain.StatutVehicule;
 import java.util.List;
 import java.util.Set;
 
 @Service
+@Transactional
 @RequiredArgsConstructor
 public class VehiculeServiceImpl implements IVehiculeService {
 
@@ -77,11 +84,20 @@ public class VehiculeServiceImpl implements IVehiculeService {
 
     @Override
     public VehiculeDTO affecterMaintenanceAvehicule(String description, String immatriculation) {
-        Maintenance maintenance = maintenanceRepository.findFirstByDescriptionIgnoreCase(description)
-                .orElseThrow(() -> new ResourceNotFoundException("Maintenance", "description: " + description));
+        List<Maintenance> maintenances = maintenanceRepository.findByDescriptionIgnoreCase(description);
+        if (maintenances.isEmpty()) throw new ResourceNotFoundException("Maintenance", description);
+        if (maintenances.size() > 1) throw new IllegalArgumentException("Plusieurs maintenances ont cette description");
+        Maintenance maintenance = maintenances.get(0);
         Vehicule vehicule = vehiculeRepository.findFirstByImmatriculationIgnoreCase(immatriculation)
                 .orElseThrow(() -> new ResourceNotFoundException("Vehicule", "immatriculation: " + immatriculation));
 
+        // Synchroniser les deux cotes de la relation pour le DTO renvoye.
+        if (maintenance.getVehicule() != null && maintenance.getVehicule() != vehicule
+                && maintenance.getVehicule().getMaintenances() != null) {
+            maintenance.getVehicule().getMaintenances().remove(maintenance);
+        }
+        if (vehicule.getMaintenances() == null) vehicule.setMaintenances(new HashSet<>());
+        vehicule.getMaintenances().add(maintenance);
         maintenance.setVehicule(vehicule);
         maintenanceRepository.save(maintenance);
         return vehiculeMapper.toVehiculeDto(vehicule);
@@ -118,5 +134,15 @@ public class VehiculeServiceImpl implements IVehiculeService {
     private Equipement findEquipementEntity(Long id) {
         return equipementRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Equipement", id));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeResponseDto> vehiculesDisponibles(String ville, CategorieVehicule categorie,
+                                                        LocalDate debut, LocalDate fin) {
+        if (!fin.isAfter(debut)) throw new IllegalArgumentException("La fin doit etre posterieure au debut");
+        return vehiculeRepository.findVehiculesDisponibles(ville, categorie, debut, fin,
+                StatutVehicule.DISPONIBLE, EnumSet.of(StatutReservation.EN_ATTENTE, StatutReservation.CONFIRMEE))
+                .stream().map(vehiculeMapper::toResponse).toList();
     }
 }

@@ -14,6 +14,8 @@ import tn.esprit.autoloc.web.dto.AgenceRequestDto;
 import tn.esprit.autoloc.web.dto.AgenceResponseDto;
 
 import java.util.List;
+import java.math.BigDecimal;
+import tn.esprit.autoloc.web.dto.ChiffreAffairesAgenceDTO;
 
 @RestController
 @RequestMapping("/agences")
@@ -71,5 +73,17 @@ public class AgenceController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteById(@PathVariable Long id) {
         agenceService.deleteById(id);
+    }
+
+    @Operation(summary = "Keyword 3 - Agences avec un contrat superieur au montant")
+    @GetMapping("/contrats-superieurs")
+    public List<AgenceResponseDto> agencesAvecContratSuperieurA(@RequestParam BigDecimal montant) {
+        return agenceService.agencesAvecContratSuperieurA(montant);
+    }
+
+    @Operation(summary = "JPQL 2 - Chiffre d'affaires par agence")
+    @GetMapping("/chiffre-affaires")
+    public List<ChiffreAffairesAgenceDTO> chiffreAffairesParAgence() {
+        return agenceService.chiffreAffairesParAgence();
     }
 }

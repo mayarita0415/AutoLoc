@@ -10,7 +10,7 @@ public record MaintenanceRequestDto(
         @NotNull LocalDate dateDebut,
         @NotNull LocalDate dateFin,
         @NotBlank @Size(max = 500) String description,
-        @NotNull Long vehiculeId
+        Long vehiculeId
 ) {
 }
 

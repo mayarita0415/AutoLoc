@@ -2,6 +2,7 @@ package tn.esprit.autoloc.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.domain.Employe;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
@@ -14,6 +15,7 @@ import tn.esprit.autoloc.web.mapper.EmployeMapper;
 import java.util.List;
 
 @Service
+@Transactional
 @RequiredArgsConstructor
 public class EmployeServiceImpl implements IEmployeService {
 

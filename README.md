@@ -33,3 +33,7 @@
 - Gérer les agences
 - Gérer les véhicules
 - Gérer les comptes
+
+## Validation des TP
+
+Voir [GUIDE_VALIDATION.md](GUIDE_VALIDATION.md) pour les étapes de démarrage, Postman, les requêtes, les schedulers et l’AOP.

@@ -2,9 +2,16 @@ package tn.esprit.autoloc.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Contrat;
 import tn.esprit.autoloc.domain.Paiement;
 import tn.esprit.autoloc.domain.Reservation;
+import tn.esprit.autoloc.domain.StatutReservation;
+import java.time.ZonedDateTime;
+import java.time.ZoneId;
+import java.time.LocalTime;
+import java.util.EnumSet;
+import org.springframework.beans.factory.annotation.Value;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.repository.IContratRepository;
 import tn.esprit.autoloc.repository.IReservationRepository;
@@ -21,6 +28,7 @@ import java.time.LocalDate;
 import java.util.Set;
 
 @Service
+@Transactional
 @RequiredArgsConstructor
 public class ContratServiceImpl implements IContratService {
 
@@ -63,12 +71,19 @@ public class ContratServiceImpl implements IContratService {
 
     @Override
     public ContratDTO affecterContratAReservation(LocalDate dateSignature, LocalDate dateDebut, LocalDate dateFin) {
-        Contrat contrat = contratRepository.findFirstByDateSignature(dateSignature)
-                .orElseThrow(() -> new ResourceNotFoundException("Contrat", "dateSignature: " + dateSignature));
-        Reservation reservation = reservationRepository.findFirstByDateDebutAndDateFin(dateDebut, dateFin)
-                .orElseThrow(() -> new ResourceNotFoundException("Reservation", "dates: " + dateDebut + " -> " + dateFin));
-
+        List<Contrat> contrats = contratRepository.findByDateSignature(dateSignature);
+        List<Reservation> reservations = reservationRepository.findByDateDebutAndDateFin(dateDebut, dateFin);
+        if (contrats.isEmpty()) throw new ResourceNotFoundException("Contrat", dateSignature.toString());
+        if (reservations.isEmpty()) throw new ResourceNotFoundException("Reservation", dateDebut + " -> " + dateFin);
+        if (contrats.size() != 1 || reservations.size() != 1)
+            throw new IllegalArgumentException("Affectation ambigue : plusieurs contrats ou reservations correspondent");
+        Contrat contrat = contrats.get(0);
+        Reservation reservation = reservations.get(0);
+        if (reservation.getContrat() != null && reservation.getContrat() != contrat)
+            throw new IllegalArgumentException("Cette reservation possede deja un contrat");
+        if (contrat.getReservation() != null) contrat.getReservation().setContrat(null);
         contrat.setReservation(reservation);
+        reservation.setContrat(contrat);
         return contratMapper.toContratDto(contratRepository.save(contrat));
     }
 
@@ -108,5 +123,31 @@ public class ContratServiceImpl implements IContratService {
     private Contrat findContratEntity(Long id) {
         return contratRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Contrat", id));
+    }
+
+    @Value("${scheduler.timezone}")
+    private String schedulerTimezone;
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ContratResponseDto> contratsParClient(String nom, String prenom) {
+        return contratRepository.findByReservation_Client_NomIgnoreCaseAndReservation_Client_PrenomIgnoreCase(nom, prenom)
+                .stream().map(contratMapper::toResponse).toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ContratResponseDto> contratsArrivantAEcheance(long heures) {
+        if (heures <= 0 || heures > 87600)
+            throw new IllegalArgumentException("Le nombre d'heures doit etre compris entre 1 et 87600");
+        ZonedDateTime maintenant = ZonedDateTime.now(ZoneId.of(schedulerTimezone));
+        // dateFin est un LocalDate : l'echeance est fixee a 00h00 le jour du retour.
+        LocalDate debut = maintenant.toLocalTime().equals(LocalTime.MIDNIGHT)
+                ? maintenant.toLocalDate() : maintenant.toLocalDate().plusDays(1);
+        LocalDate fin = maintenant.plusHours(heures).toLocalDate();
+        if (fin.isBefore(debut)) return List.of();
+        return contratRepository.findContratsArrivantAEcheance(debut, fin,
+                EnumSet.of(StatutReservation.EN_ATTENTE, StatutReservation.CONFIRMEE))
+                .stream().map(contratMapper::toResponse).toList();
     }
 }

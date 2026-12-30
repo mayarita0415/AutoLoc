@@ -5,6 +5,8 @@ import tn.esprit.autoloc.web.dto.VehiculeDTO;
 import tn.esprit.autoloc.web.dto.VehiculeResponseDto;
 
 import java.util.List;
+import java.time.LocalDate;
+import tn.esprit.autoloc.domain.CategorieVehicule;
 
 public interface IVehiculeService {
     VehiculeResponseDto create(VehiculeRequestDto vehicule);
@@ -14,4 +16,7 @@ public interface IVehiculeService {
     void deleteById(Long id);
     VehiculeDTO affecterVehiculeAEquipement(Long idVehicule, Long idEquipement);
     VehiculeDTO affecterMaintenanceAvehicule(String description, String immatriculation);
+
+    List<VehiculeResponseDto> vehiculesDisponibles(String ville, CategorieVehicule categorie,
+                                                 LocalDate debut, LocalDate fin);
 }

@@ -2,6 +2,7 @@ package tn.esprit.autoloc.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.repository.IPaiementRepository;
 import tn.esprit.autoloc.web.dto.PaiementResponseDto;
@@ -10,6 +11,7 @@ import tn.esprit.autoloc.web.mapper.PaiementMapper;
 import java.util.List;
 
 @Service
+@Transactional
 @RequiredArgsConstructor
 public class PaiementServiceImpl implements IPaiementService {
 

@@ -10,7 +10,7 @@ public record ReservationRequestDto(
         @NotNull LocalDate dateFin,
         @NotNull StatutReservation statut,
         @NotNull Long vehiculeId,
-        @NotNull Long clientId
+        Long clientId
 ) {
 }
 

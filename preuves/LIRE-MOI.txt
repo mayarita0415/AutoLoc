@@ -1,0 +1,21 @@
+PREUVES REELLES — VALIDATION AUTOLOC (30/12/2026)
+-------------------------------------------------
+Maven clean package : BUILD SUCCESS, 2 tests Spring réussis.
+Newman (Postman CLI) : 36 requêtes, 60 assertions, 0 échec.
+Tests HTTP effectués sur Spring Boot 3.5.6, cible Java 17,
+exécution Java 21 et base H2 en mode MySQL (profil demo).
+La base MySQL personnelle n'a pas été testée.
+
+captures-swagger/ : 9 captures de réponses HTTP 200 réelles
+sur un second démarrage isolé avec la même préparation.
+K1–K3 : 3 requêtes dérivées (keyword).
+J1–J4 : 4 requêtes JPQL.
+S1–S2 : déclencheurs de démonstration des mêmes services @Scheduled.
+AOP-journal.png et Schedulers-journal.png : captures d'un affichage
+d'extraits des véritables logs serveur (pas des captures d'IntelliJ).
+logs-declenchement-automatique.txt : exécution effective sur le thread
+scheduling-1 avec les deux cron surchargés temporairement à 5 secondes
+sur une base vide, sans changement des cron de production.
+newman-resultats.txt et .json : résultat et détail des assertions HTTP réelles.
+logs-aop-schedulers.txt : journal réel des services.
+maven-tests.txt : résultat de compilation et des tests Spring.

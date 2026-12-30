@@ -10,6 +10,7 @@ public record ContratResponseDto(
         BigDecimal montantTotal,
         Boolean valide,
         Long reservationId,
+        LocalDate dateFinReservation,
         Set<PaiementResponseDto> paiements
 ) {
 }

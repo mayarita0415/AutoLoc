@@ -10,10 +10,12 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.service.IReservationService;
 import tn.esprit.autoloc.web.dto.ReservationRequestDto;
-import tn.esprit.autoloc.web.dto.ReservationResponseDto;
+import tn.esprit.autoloc.web.dto.ReservationResponseDTO;
 import tn.esprit.autoloc.web.dto.ReservationWithContratRequestDTO;
 
 import java.util.List;
+import java.time.LocalDate;
+import org.springframework.format.annotation.DateTimeFormat;
 
 @RestController
 @RequestMapping("/reservations")
@@ -26,7 +28,7 @@ public class ReservationController {
     @Operation(summary = "Lister toutes les reservations")
     @ApiResponse(responseCode = "200", description = "Liste des reservations recuperee")
     @GetMapping
-    public List<ReservationResponseDto> findAll() {
+    public List<ReservationResponseDTO> findAll() {
         return reservationService.findAll();
     }
 
@@ -34,7 +36,7 @@ public class ReservationController {
     @ApiResponse(responseCode = "200", description = "Reservation trouvee")
     @ApiResponse(responseCode = "404", description = "Reservation introuvable")
     @GetMapping("/{id}")
-    public ReservationResponseDto findById(@Parameter(description = "Identifiant de la reservation") @PathVariable Long id) {
+    public ReservationResponseDTO findById(@Parameter(description = "Identifiant de la reservation") @PathVariable Long id) {
         return reservationService.findById(id);
     }
 
@@ -43,7 +45,7 @@ public class ReservationController {
     @ApiResponse(responseCode = "400", description = "Donnees invalides")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ReservationResponseDto create(@Valid @RequestBody ReservationRequestDto reservation) {
+    public ReservationResponseDTO create(@Valid @RequestBody ReservationRequestDto reservation) {
         return reservationService.create(reservation);
     }
 
@@ -52,7 +54,7 @@ public class ReservationController {
     @ApiResponse(responseCode = "400", description = "Donnees invalides")
     @ApiResponse(responseCode = "404", description = "Reservation introuvable")
     @PutMapping("/{id}")
-    public ReservationResponseDto update(@PathVariable Long id, @Valid @RequestBody ReservationRequestDto reservation) {
+    public ReservationResponseDTO update(@PathVariable Long id, @Valid @RequestBody ReservationRequestDto reservation) {
         return reservationService.update(id, reservation);
     }
 
@@ -69,7 +71,7 @@ public class ReservationController {
     @ApiResponse(responseCode = "200", description = "Reservation affectee")
     @ApiResponse(responseCode = "404", description = "Reservation ou client introuvable")
     @PatchMapping("/{idReservation}/affecter-client")
-    public ReservationResponseDto affecterReservationAClient(
+    public ReservationResponseDTO affecterReservationAClient(
             @PathVariable Long idReservation,
             @RequestParam String nom,
             @RequestParam String prenom) {
@@ -82,7 +84,16 @@ public class ReservationController {
     @ApiResponse(responseCode = "404", description = "Client ou vehicule introuvable")
     @PostMapping("/avec-contrat")
     @ResponseStatus(HttpStatus.CREATED)
-    public ReservationResponseDto creerReservationEtContratAssocie(@Valid @RequestBody ReservationWithContratRequestDTO requestDTO) {
+    public ReservationResponseDTO creerReservationEtContratAssocie(@Valid @RequestBody ReservationWithContratRequestDTO requestDTO) {
         return reservationService.creerReservationEtContratAssocie(requestDTO);
+    }
+
+    @Operation(summary = "Keyword 2 - Reservations par client, vehicule et periode")
+    @GetMapping("/par-client-vehicule")
+    public List<ReservationResponseDTO> reservationsParClientVehicule(
+            @RequestParam Long idClient, @RequestParam Long idVehicule,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate debut,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fin) {
+        return reservationService.reservationsParClientVehicule(idClient, idVehicule, debut, fin);
     }
 }

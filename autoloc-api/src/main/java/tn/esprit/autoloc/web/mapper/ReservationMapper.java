@@ -2,21 +2,22 @@ package tn.esprit.autoloc.web.mapper;
 
 import org.springframework.stereotype.Component;
 import tn.esprit.autoloc.domain.Reservation;
-import tn.esprit.autoloc.web.dto.ReservationResponseDto;
+import tn.esprit.autoloc.web.dto.ReservationResponseDTO;
 
 @Component
 public class ReservationMapper {
 
-    public ReservationResponseDto toResponse(Reservation reservation) {
+    public ReservationResponseDTO toResponse(Reservation reservation) {
         Long vehiculeId = reservation.getVehicule() != null ? reservation.getVehicule().getIdVehicule() : null;
         Long clientId = reservation.getClient() != null ? reservation.getClient().getIdClient() : null;
-        return new ReservationResponseDto(
+        return new ReservationResponseDTO(
                 reservation.getIdReservation(),
                 reservation.getDateDebut(),
                 reservation.getDateFin(),
                 reservation.getStatut(),
                 vehiculeId,
-                clientId
+                clientId,
+                reservation.getContrat() == null ? null : reservation.getContrat().getIdContrat()
         );
     }
 }

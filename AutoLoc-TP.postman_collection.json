@@ -1,0 +1,1117 @@
+{
+  "info": {
+    "name": "AutoLoc - Validation TP complete",
+    "description": "Executer dans l’ordre sur une base demo vide. Relancer le serveur demo avant une nouvelle execution complete. Les IDs et les dates sont memorises automatiquement.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8081/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Donnees de test (dans cet ordre)",
+      "item": [
+        {
+          "name": "01 Agence Tunis",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const stamp = Date.now().toString(36);",
+                  "pm.collectionVariables.set(\"runId\", stamp);",
+                  "pm.collectionVariables.set(\"nom\", \"Client\" + stamp);",
+                  "pm.collectionVariables.set(\"nom2\", \"Autre\" + stamp);",
+                  "// Tunis UTC+1 : les dates de retour sont des LocalDate.",
+                  "const now = new Date(Date.now() + 3600000);",
+                  "const day = n => {",
+                  "    const d = new Date(now); d.setUTCDate(d.getUTCDate() + n);",
+                  "    return d.toISOString().slice(0,10);",
+                  "};",
+                  "for (const [key, offset] of Object.entries({today:0,oldStart:-4,oldEnd:-1,signature:-10,nearStart:1,nearEnd:2,futureStart:5,futureEnd:8,searchEnd:7,rangeEnd:10,maintenanceStart:15,maintenanceEnd:16})) {",
+                  "    pm.collectionVariables.set(key,day(offset));",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "const data = pm.response.json();",
+                  "pm.collectionVariables.set(\"agenceId\", data.idAgence);",
+                  "",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/agences",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"AutoLoc-Tunis-{{runId}}\",\n  \"ville\": \"Tunis\",\n  \"adresse\": \"Avenue de la Liberte\",\n  \"telephone\": \"71123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 Agence sans contrat",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "const data = pm.response.json();",
+                  "pm.collectionVariables.set(\"agenceVideId\", data.idAgence);",
+                  "",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/agences",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"AutoLoc-Sousse-{{runId}}\",\n  \"ville\": \"Sousse\",\n  \"adresse\": \"Centre\",\n  \"telephone\": \"73123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 Client principal",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "const data = pm.response.json();",
+                  "pm.collectionVariables.set(\"clientId\", data.idClient);",
+                  "",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/clients",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"{{nom}}\",\n  \"prenom\": \"Mayar\",\n  \"email\": \"tp1-{{runId}}@example.com\",\n  \"telephone\": \"22123456\",\n  \"numPermis\": \"tp1-{{runId}}\",\n  \"dateInscription\": \"{{today}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 Deuxieme client",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "const data = pm.response.json();",
+                  "pm.collectionVariables.set(\"client2Id\", data.idClient);",
+                  "",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/clients",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"{{nom2}}\",\n  \"prenom\": \"Ali\",\n  \"email\": \"tp2-{{runId}}@example.com\",\n  \"telephone\": \"22123456\",\n  \"numPermis\": \"tp2-{{runId}}\",\n  \"dateInscription\": \"{{today}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 Vehicule reserve",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "const data = pm.response.json();",
+                  "pm.collectionVariables.set(\"vehiculeId\", data.idVehicule);",
+                  "pm.collectionVariables.set(\"immatriculation\", data.immatriculation);",
+                  "",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/vehicules",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"immatriculation\": \"RES-{{runId}}\",\n  \"marque\": \"Toyota\",\n  \"modele\": \"Yaris\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 100,\n  \"statut\": \"DISPONIBLE\",\n  \"agenceId\": \"{{agenceId}}\",\n  \"equipementIds\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 Vehicule libre",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "const data = pm.response.json();",
+                  "pm.collectionVariables.set(\"libreId\", data.idVehicule);",
+                  "pm.collectionVariables.set(\"immatriculationLibre\", data.immatriculation);",
+                  "",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/vehicules",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"immatriculation\": \"LIB-{{runId}}\",\n  \"marque\": \"Toyota\",\n  \"modele\": \"Yaris\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 100,\n  \"statut\": \"DISPONIBLE\",\n  \"agenceId\": \"{{agenceId}}\",\n  \"equipementIds\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "07 Vehicule loue a restituer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "const data = pm.response.json();",
+                  "pm.collectionVariables.set(\"ancienId\", data.idVehicule);",
+                  "",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/vehicules",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"immatriculation\": \"OLD-{{runId}}\",\n  \"marque\": \"Toyota\",\n  \"modele\": \"Yaris\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 100,\n  \"statut\": \"LOUE\",\n  \"agenceId\": \"{{agenceId}}\",\n  \"equipementIds\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "08 Equipement GPS",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "const data = pm.response.json();",
+                  "pm.collectionVariables.set(\"equipementId\", data.idEquipement);",
+                  "",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/equipements",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"libelle\": \"GPS\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "09 Maintenance sans vehicule",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "const data = pm.response.json();",
+                  "pm.collectionVariables.set(\"maintenanceId\", data.idMaintenance);",
+                  "",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/maintenances",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateDebut\": \"{{maintenanceStart}}\",\n  \"dateFin\": \"{{maintenanceEnd}}\",\n  \"description\": \"Revision-{{runId}}\",\n  \"vehiculeId\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "10 Reservation future sans client",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "const data = pm.response.json();",
+                  "pm.collectionVariables.set(\"reservationId\", data.idReservation);",
+                  "pm.test(\"Reservation independante\", () => { pm.expect(data.clientId === null).to.be.true; });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateDebut\": \"{{futureStart}}\",\n  \"dateFin\": \"{{futureEnd}}\",\n  \"statut\": \"CONFIRMEE\",\n  \"vehiculeId\": \"{{vehiculeId}}\",\n  \"clientId\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "11 Contrat sans reservation",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "const data = pm.response.json();",
+                  "pm.collectionVariables.set(\"contratId\", data.idContrat);",
+                  "",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/contrats",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateSignature\": \"{{signature}}\",\n  \"montantTotal\": 500,\n  \"valide\": true,\n  \"reservationId\": null,\n  \"paiements\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "12 Reservation terminee dans le passe",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "const data = pm.response.json();",
+                  "pm.collectionVariables.set(\"ancienneReservationId\", data.idReservation);",
+                  "",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateDebut\": \"{{oldStart}}\",\n  \"dateFin\": \"{{oldEnd}}\",\n  \"statut\": \"CONFIRMEE\",\n  \"vehiculeId\": \"{{ancienId}}\",\n  \"clientId\": \"{{client2Id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 - Cinq affectations",
+      "item": [
+        {
+          "name": "A1 Affecter reservation a client",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "const data = pm.response.json();",
+                  "pm.test(\"clientId correct\", () => { pm.expect(data.clientId === Number(pm.collectionVariables.get(\"clientId\"))).to.be.true; });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": "{{baseUrl}}/reservations/{{reservationId}}/affecter-client?nom={{nom}}&prenom=Mayar"
+          },
+          "response": []
+        },
+        {
+          "name": "A2 Affecter vehicule a equipement",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "const data = pm.response.json();",
+                  "pm.test(\"equipementIds contient ID\", () => { pm.expect(data.equipementIds.includes(Number(pm.collectionVariables.get(\"equipementId\")))).to.be.true; });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": "{{baseUrl}}/vehicules/{{vehiculeId}}/equipements/{{equipementId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "A3 Affecter maintenance a vehicule",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "const data = pm.response.json();",
+                  "pm.test(\"maintenanceIds contient ID\", () => { pm.expect(data.maintenanceIds.includes(Number(pm.collectionVariables.get(\"maintenanceId\")))).to.be.true; });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": "{{baseUrl}}/vehicules/affecter-maintenance?description=Revision-{{runId}}&immatriculation={{immatriculationLibre}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Verification maintenance",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "const data = pm.response.json();",
+                  "pm.test(\"vehiculeId correct\", () => { pm.expect(data.vehiculeId === Number(pm.collectionVariables.get(\"libreId\"))).to.be.true; });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/maintenances/{{maintenanceId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "A4 Affecter contrat a reservation",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "const data = pm.response.json();",
+                  "pm.test(\"reservationId correct\", () => { pm.expect(data.reservationId === Number(pm.collectionVariables.get(\"reservationId\"))).to.be.true; });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": "{{baseUrl}}/contrats/affecter-reservation?dateSignature={{signature}}&dateDebut={{futureStart}}&dateFin={{futureEnd}}"
+          },
+          "response": []
+        },
+        {
+          "name": "A5 Creer reservation + contrat",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "const data = pm.response.json();",
+                  "pm.collectionVariables.set(\"procheReservationId\", data.idReservation);",
+                  "pm.collectionVariables.set(\"procheContratId\", data.contratId);",
+                  "pm.test(\"Contrat cree atomiquement\", () => { pm.expect(data.contratId != null).to.be.true; });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/reservations/avec-contrat",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateDebut\": \"{{nearStart}}\",\n  \"dateFin\": \"{{nearEnd}}\",\n  \"statut\": \"CONFIRMEE\",\n  \"vehiculeId\": \"{{vehiculeId}}\",\n  \"clientId\": \"{{clientId}}\",\n  \"dateSignature\": \"{{today}}\",\n  \"montantTotal\": 800,\n  \"valide\": true,\n  \"paiements\": [\n    {\n      \"montant\": 200,\n      \"datePaiement\": \"{{today}}\",\n      \"modePaiement\": \"CARTE\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verification contrat et paiement",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "const data = pm.response.json();",
+                  "pm.test(\"reservationId correct\", () => { pm.expect(data.reservationId === Number(pm.collectionVariables.get(\"procheReservationId\"))).to.be.true; });",
+                  "pm.test(\"Paiement associe\", () => { pm.expect(data.paiements.length === 1).to.be.true; });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/contrats/{{procheContratId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Verification reservation existante",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "const data = pm.response.json();",
+                  "pm.test(\"contratId correct\", () => { pm.expect(data.contratId === Number(pm.collectionVariables.get(\"contratId\"))).to.be.true; });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/reservations/{{reservationId}}"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03 - Requetes Keyword",
+      "item": [
+        {
+          "name": "K1 Contrats du client",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Deux contrats du client\", () => { pm.expect(data.length === 2 && data.some(c => c.idContrat === Number(pm.collectionVariables.get(\"contratId\"))) && data.some(c => c.idContrat === Number(pm.collectionVariables.get(\"procheContratId\")))).to.be.true; });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/contrats/par-client?nom={{nom}}&prenom=Mayar"
+          },
+          "response": []
+        },
+        {
+          "name": "K2 Reservations client/vehicule triees",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Tri dateFin decroissant\", () => { pm.expect(data.length === 2 && data[0].idReservation === Number(pm.collectionVariables.get(\"reservationId\")) && data[1].idReservation === Number(pm.collectionVariables.get(\"procheReservationId\"))).to.be.true; });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/reservations/par-client-vehicule?idClient={{clientId}}&idVehicule={{vehiculeId}}&debut={{today}}&fin={{rangeEnd}}"
+          },
+          "response": []
+        },
+        {
+          "name": "K3 Agences avec contrat > 600",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Agence Tunis seulement\", () => { pm.expect(data.length === 1 && data[0].idAgence === Number(pm.collectionVariables.get(\"agenceId\"))).to.be.true; });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/agences/contrats-superieurs?montant=600"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "04 - Requetes JPQL",
+      "item": [
+        {
+          "name": "J1 Vehicules disponibles sans chevauchement",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Vehicule libre uniquement\", () => { pm.expect(data.length === 1 && data[0].idVehicule === Number(pm.collectionVariables.get(\"libreId\"))).to.be.true; });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/vehicules/disponibles?ville=Tunis&categorie=CITADINE&debut={{futureStart}}&fin={{searchEnd}}"
+          },
+          "response": []
+        },
+        {
+          "name": "J2 Chiffre affaires par agence",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Tunis 1300 et Sousse 0\", () => { pm.expect(data.some(a => a.idAgence === Number(pm.collectionVariables.get(\"agenceId\")) && Number(a.chiffreAffaires) === 1300) && data.some(a => a.idAgence === Number(pm.collectionVariables.get(\"agenceVideId\")) && Number(a.chiffreAffaires) === 0)).to.be.true; });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/agences/chiffre-affaires"
+          },
+          "response": []
+        },
+        {
+          "name": "J3 Contrats sous 48h",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Contrat proche uniquement\", () => { pm.expect(data.length === 1 && data[0].idContrat === Number(pm.collectionVariables.get(\"procheContratId\"))).to.be.true; });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/contrats/echeances?heures=48"
+          },
+          "response": []
+        },
+        {
+          "name": "J4 Top 5 clients",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Classement 2 puis 1\", () => { pm.expect(data.length === 2 && data[0].idClient === Number(pm.collectionVariables.get(\"clientId\")) && data[0].nombreReservations === 2 && data[1].nombreReservations === 1).to.be.true; });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/clients/top5"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "05 - Schedulers et AOP (profil demo)",
+      "item": [
+        {
+          "name": "S1 Contrats echeance sous 48h (logs)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Meme resultat que JPQL\", () => { pm.expect(data.length === 1 && data[0].idContrat === Number(pm.collectionVariables.get(\"procheContratId\"))).to.be.true; });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/demo/schedulers/contrats"
+          },
+          "response": []
+        },
+        {
+          "name": "Avant cloture - Vehicule LOUE",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Avant : LOUE\", () => { pm.expect(data.statut === \"LOUE\").to.be.true; });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/vehicules/{{ancienId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Avant cloture - Reservation CONFIRMEE",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Avant : CONFIRMEE\", () => { pm.expect(data.statut === \"CONFIRMEE\").to.be.true; });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/reservations/{{ancienneReservationId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "S2 Cloturer les locations (logs)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Une reservation et un vehicule\", () => { pm.expect(data.reservationsCloturees === 1 && data.vehiculesLiberes === 1).to.be.true; });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/demo/schedulers/vehicules"
+          },
+          "response": []
+        },
+        {
+          "name": "Apres cloture - Reservation TERMINEE",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Apres : TERMINEE\", () => { pm.expect(data.statut === \"TERMINEE\").to.be.true; });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/reservations/{{ancienneReservationId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Apres cloture - Vehicule DISPONIBLE",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Apres : DISPONIBLE\", () => { pm.expect(data.statut === \"DISPONIBLE\").to.be.true; });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/vehicules/{{ancienId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Relancer cloture - Idempotence",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Aucun changement supplementaire\", () => { pm.expect(data.reservationsCloturees === 0 && data.vehiculesLiberes === 0).to.be.true; });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/demo/schedulers/vehicules"
+          },
+          "response": []
+        },
+        {
+          "name": "Erreur 404 - AOP AfterThrowing",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": "{{baseUrl}}/reservations/999999/affecter-client?nom={{nom}}&prenom=Mayar"
+          },
+          "response": []
+        },
+        {
+          "name": "Erreur 400 - Periode invalide",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/vehicules/disponibles?ville=Tunis&categorie=CITADINE&debut={{futureEnd}}&fin={{futureStart}}"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

@@ -4,12 +4,13 @@ import tn.esprit.autoloc.domain.StatutReservation;
 
 import java.time.LocalDate;
 
-public record ReservationResponseDto(
+public record ReservationResponseDTO(
 		Long idReservation,
 		LocalDate dateDebut,
 		LocalDate dateFin,
 		StatutReservation statut,
 		Long vehiculeId,
-		Long clientId
+		Long clientId,
+        Long contratId
 ) {
 }

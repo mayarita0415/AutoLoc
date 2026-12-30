@@ -1,0 +1,14 @@
+2026-12-30T23:41:55.038+01:00  INFO 5 --- [autoloc-api] [   scheduling-1] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : VehiculeSchedulerService.cloturerLocationsEtLibererVehicules()
+2026-12-30T23:41:55.193+01:00  INFO 5 --- [autoloc-api] [   scheduling-1] t.e.a.service.VehiculeSchedulerService   : [Scheduler-Vehicule] 0 reservation(s) cloturee(s), 0 vehicule(s) libere(s).
+2026-12-30T23:41:55.197+01:00  INFO 5 --- [autoloc-api] [   scheduling-1] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : VehiculeSchedulerService.cloturerLocationsEtLibererVehicules() (type=ClotureLocationsDTO)
+2026-12-30T23:41:55.197+01:00  INFO 5 --- [autoloc-api] [   scheduling-1] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : VehiculeSchedulerService.cloturerLocationsEtLibererVehicules()
+2026-12-30T23:41:55.198+01:00  INFO 5 --- [autoloc-api] [   scheduling-1] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] VehiculeSchedulerService.cloturerLocationsEtLibererVehicules() - duree 160 ms
+2026-12-30T23:41:55.200+01:00  INFO 5 --- [autoloc-api] [   scheduling-1] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : ContratSchedulerService.identifierContratsProchesEcheance()
+2026-12-30T23:41:55.200+01:00  INFO 5 --- [autoloc-api] [   scheduling-1] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Before] Entree : ContratServiceImpl.contratsArrivantAEcheance(..)
+2026-12-30T23:41:55.222+01:00  INFO 5 --- [autoloc-api] [   scheduling-1] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : ContratServiceImpl.contratsArrivantAEcheance(..) (type=ListN)
+2026-12-30T23:41:55.222+01:00  INFO 5 --- [autoloc-api] [   scheduling-1] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : ContratServiceImpl.contratsArrivantAEcheance(..)
+2026-12-30T23:41:55.222+01:00  INFO 5 --- [autoloc-api] [   scheduling-1] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] ContratServiceImpl.contratsArrivantAEcheance(..) - duree 22 ms
+2026-12-30T23:41:55.222+01:00  INFO 5 --- [autoloc-api] [   scheduling-1] t.e.a.service.ContratSchedulerService    : [Scheduler-Contrat] 0 contrat(s) arrivent a echeance sous 48h.
+2026-12-30T23:41:55.223+01:00  INFO 5 --- [autoloc-api] [   scheduling-1] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @AfterReturning] Succes : ContratSchedulerService.identifierContratsProchesEcheance() (type=ListN)
+2026-12-30T23:41:55.223+01:00  INFO 5 --- [autoloc-api] [   scheduling-1] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @After] Sortie : ContratSchedulerService.identifierContratsProchesEcheance()
+2026-12-30T23:41:55.223+01:00  INFO 5 --- [autoloc-api] [   scheduling-1] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP @Around] ContratSchedulerService.identifierContratsProchesEcheance() - duree 23 ms

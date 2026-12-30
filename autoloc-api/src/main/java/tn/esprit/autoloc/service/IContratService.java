@@ -14,4 +14,7 @@ public interface IContratService {
     ContratResponseDto update(Long id, ContratRequestDto contrat);
     void deleteById(Long id);
     ContratDTO affecterContratAReservation(LocalDate dateSignature, LocalDate dateDebut, LocalDate dateFin);
+
+    List<ContratResponseDto> contratsParClient(String nom, String prenom);
+    List<ContratResponseDto> contratsArrivantAEcheance(long heures);
 }

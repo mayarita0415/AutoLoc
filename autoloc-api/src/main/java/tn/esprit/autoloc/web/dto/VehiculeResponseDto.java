@@ -15,7 +15,8 @@ public record VehiculeResponseDto(
         BigDecimal tarifJournalier,
         StatutVehicule statut,
         Long agenceId,
-        Set<Long> equipementIds
+        Set<Long> equipementIds,
+        Set<Long> maintenanceIds
 ) {
 }
 

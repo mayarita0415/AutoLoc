@@ -16,6 +16,7 @@ import tn.esprit.autoloc.web.dto.ContratResponseDto;
 
 import java.time.LocalDate;
 import java.util.List;
+import org.springframework.format.annotation.DateTimeFormat;
 
 @RestController
 @RequestMapping("/contrats")
@@ -72,9 +73,21 @@ public class ContratController {
     @ApiResponse(responseCode = "404", description = "Contrat ou reservation introuvable")
     @PatchMapping("/affecter-reservation")
     public ContratDTO affecterContratAReservation(
-            @RequestParam LocalDate dateSignature,
-            @RequestParam LocalDate dateDebut,
-            @RequestParam LocalDate dateFin) {
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateSignature,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateDebut,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFin) {
         return contratService.affecterContratAReservation(dateSignature, dateDebut, dateFin);
+    }
+
+    @Operation(summary = "Keyword 1 - Contrats par nom et prenom du client")
+    @GetMapping("/par-client")
+    public List<ContratResponseDto> contratsParClient(@RequestParam String nom, @RequestParam String prenom) {
+        return contratService.contratsParClient(nom, prenom);
+    }
+
+    @Operation(summary = "JPQL 3 - Contrats arrivant a echeance sous N heures")
+    @GetMapping("/echeances")
+    public List<ContratResponseDto> contratsArrivantAEcheance(@RequestParam(defaultValue = "48") long heures) {
+        return contratService.contratsArrivantAEcheance(heures);
     }
 }

@@ -2,6 +2,7 @@ package tn.esprit.autoloc.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Client;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.repository.IClientRepository;
@@ -10,8 +11,11 @@ import tn.esprit.autoloc.web.dto.ClientResponseDto;
 import tn.esprit.autoloc.web.mapper.ClientMapper;
 
 import java.util.List;
+import org.springframework.data.domain.PageRequest;
+import tn.esprit.autoloc.web.dto.TopClientDTO;
 
 @Service
+@Transactional
 @RequiredArgsConstructor
 public class ClientServiceImpl implements IClientService {
 
@@ -82,5 +86,11 @@ public class ClientServiceImpl implements IClientService {
         if (!current.getNumPermis().equalsIgnoreCase(numPermis) && permisExists) {
             throw new IllegalArgumentException("Numero de permis deja utilise");
         }
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<TopClientDTO> top5Clients() {
+        return clientRepository.topClients(PageRequest.of(0, 5));
     }
 }

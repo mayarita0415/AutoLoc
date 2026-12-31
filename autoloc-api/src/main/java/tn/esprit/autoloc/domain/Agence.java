@@ -1,6 +1,7 @@
 package tn.esprit.autoloc.domain;
 
 import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -31,9 +32,12 @@ public class Agence {
 
     @Column(nullable = false, length = 20)
     private String telephone;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "agence")
+
+    @JsonIgnore
+    @OneToMany(mappedBy = "agence")
     private Set<Vehicule> vehicules;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "agence")
+
+    @JsonIgnore
+    @OneToMany(mappedBy = "agence")
     private Set<Employe> employes;
 }
-

@@ -13,7 +13,6 @@ public record ContratRequestDto(
         @NotNull @DecimalMin("0.0") BigDecimal montantTotal,
         @NotNull Boolean valide,
         Long reservationId,
-        Set<@Valid PaiementCreateDto> paiements
+        Set<@NotNull @Valid PaiementCreateDto> paiements
 ) {
 }
-

@@ -18,7 +18,6 @@ public record ReservationWithContratRequestDTO(
         @NotNull LocalDate dateSignature,
         @NotNull @DecimalMin("0.0") BigDecimal montantTotal,
         @NotNull Boolean valide,
-        Set<@Valid PaiementCreateDto> paiements
+        Set<@NotNull @Valid PaiementCreateDto> paiements
 ) {
 }
-
